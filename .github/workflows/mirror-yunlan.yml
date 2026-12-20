@@ -1,0 +1,42 @@
+name: Mirror Yunlan IPA
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 2 * * *"
+permissions:
+  contents: write
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sync latest Yunlan IPA
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, hashlib, pathlib
+          req = urllib.request.Request("https://api.github.com/repos/LeHe45/multi-agent-account-manager/releases/latest", headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"], "Accept": "application/vnd.github+json"})
+          rel = json.load(urllib.request.urlopen(req))
+          tag = rel["tag_name"]
+          ver = tag.lstrip("v")
+          asset = [a for a in rel["assets"] if a["name"].endswith(".ipa")][0]
+          dest = pathlib.Path(f"yunlan-muse/{tag}/Yunlan-Muse-{tag}.ipa")
+          dest.parent.mkdir(parents=True, exist_ok=True)
+          if not dest.exists() or dest.stat().st_size != asset["size"]:
+              urllib.request.urlretrieve(asset["browser_download_url"], dest)
+          sha = hashlib.sha256(dest.read_bytes()).hexdigest()
+          ipa_url = f"https://download.lehe.loc.cc/yunlan-muse/{tag}/Yunlan-Muse-{tag}.ipa"
+          manifest = {"app": "Yunlan Muse", "version": ver, "tag": tag, "ipaUrl": ipa_url, "downloadUrl": ipa_url, "url": ipa_url, "githubUrl": asset["browser_download_url"], "sizeBytes": dest.stat().st_size, "sha256": sha, "publishedAt": rel["published_at"]}
+          pathlib.Path("yunlan-muse/latest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
+          html = f'<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>云澜 Muse IPA 下载</title><meta http-equiv="refresh" content="0;url=/yunlan-muse/{tag}/Yunlan-Muse-{tag}.ipa"></head><body><p>正在下载云澜 Muse {tag} IPA...</p><p><a href="/yunlan-muse/{tag}/Yunlan-Muse-{tag}.ipa">点击下载 Yunlan-Muse-{tag}.ipa</a></p><p><a href="/yunlan-muse/latest.json">latest.json</a></p><script>location.replace("/yunlan-muse/{tag}/Yunlan-Muse-{tag}.ipa")</script></body></html>\n'
+          pathlib.Path("index.html").write_text(html)
+          print(manifest)
+          PY
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Mirror Yunlan Muse IPA"
+          git push
