@@ -1,0 +1,66 @@
+name: Mirror Yunlan Muse v0.1.1
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mirror-v011.yml'
+permissions:
+  contents: write
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download release assets and update latest.json
+        run: |
+          set -euo pipefail
+          mkdir -p yunlan-muse/v0.1.1
+          base=https://github.com/LeHe45/lehe-download/releases/download/v0.1.1
+          curl -fL "$base/Yunlan-Muse-v0.1.1.ipa" -o yunlan-muse/v0.1.1/Yunlan-Muse-v0.1.1.ipa
+          curl -fL "$base/Yunlan-Muse-v0.1.1-macos-universal.dmg" -o yunlan-muse/v0.1.1/Yunlan-Muse-v0.1.1-macos-universal.dmg
+          ls -l yunlan-muse/v0.1.1
+          python3 - <<'PY'
+          import hashlib, json, os, datetime
+          def info(p):
+              h=hashlib.sha256()
+              with open(p,'rb') as f:
+                  for c in iter(lambda:f.read(1<<20),b''): h.update(c)
+              return os.path.getsize(p), h.hexdigest()
+          d='yunlan-muse/v0.1.1'
+          ipa=f'{d}/Yunlan-Muse-v0.1.1.ipa'
+          exe=f'{d}/云澜 Muse_0.1.1_x64-setup.exe'
+          dmg=f'{d}/Yunlan-Muse-v0.1.1-macos-universal.dmg'
+          isz,isha=info(ipa); esz,esha=info(exe); dsz,dsha=info(dmg)
+          dl='https://download.lehe.loc.cc/yunlan-muse/v0.1.1'
+          data={
+            'app':'yunlan-muse',
+            'version':'0.1.1',
+            'tag':'v0.1.1',
+            'ipaUrl':f'{dl}/Yunlan-Muse-v0.1.1.ipa',
+            'downloadUrl':f'{dl}/Yunlan-Muse-v0.1.1.ipa',
+            'url':f'{dl}/Yunlan-Muse-v0.1.1.ipa',
+            'windowsUrl':f'{dl}/%E4%BA%91%E6%BE%9C%20Muse_0.1.1_x64-setup.exe',
+            'macosUrl':f'{dl}/Yunlan-Muse-v0.1.1-macos-universal.dmg',
+            'androidUrl':None,
+            'androidNote':'暂缺，构建中',
+            'githubUrl':'https://github.com/LeHe45/lehe-download/releases/download/v0.1.1/Yunlan-Muse-v0.1.1.ipa',
+            'sizeBytes':isz,
+            'sha256':isha,
+            'windowsSizeBytes':esz,
+            'windowsSha256':esha,
+            'macosSizeBytes':dsz,
+            'macosSha256':dsha,
+            'publishedAt':datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+          }
+          with open('yunlan-muse/latest.json','w',encoding='utf-8') as f:
+              json.dump(data,f,ensure_ascii=False,indent=2); f.write('\n')
+          print(json.dumps(data,ensure_ascii=False,indent=2))
+          PY
+      - name: Commit mirrored files
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add yunlan-muse/v0.1.1 yunlan-muse/latest.json
+          git diff --cached --stat
+          git commit -m '云澜 Muse v0.1.1 iOS/macOS 包镜像与 latest.json 更新' || echo 'nothing to commit'
+          git push
