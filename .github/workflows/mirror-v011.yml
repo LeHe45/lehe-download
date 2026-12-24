@@ -18,7 +18,7 @@ jobs:
           base=https://github.com/LeHe45/lehe-download/releases/download/v0.1.1
           curl -fL "$base/Yunlan-Muse-v0.1.1.ipa" -o yunlan-muse/v0.1.1/Yunlan-Muse-v0.1.1.ipa
           curl -fL "$base/Yunlan-Muse-v0.1.1-macos-universal.dmg" -o yunlan-muse/v0.1.1/Yunlan-Muse-v0.1.1-macos-universal.dmg
-          ls -l yunlan-muse/v0.1.1
+          curl -fL https://github.com/LeHe45/multi-agent-account-manager/releases/download/v0.1.1/Yunlan-Muse-v0.1.1-android-arm64.apk -o yunlan-muse/v0.1.1/Yunlan-Muse-v0.1.1-android-arm64.apk && ls -l yunlan-muse/v0.1.1
           python3 - <<'PY'
           import hashlib, json, os, datetime
           def info(p):
@@ -30,7 +30,7 @@ jobs:
           ipa=f'{d}/Yunlan-Muse-v0.1.1.ipa'
           exe=f'{d}/云澜 Muse_0.1.1_x64-setup.exe'
           dmg=f'{d}/Yunlan-Muse-v0.1.1-macos-universal.dmg'
-          isz,isha=info(ipa); esz,esha=info(exe); dsz,dsha=info(dmg)
+          isz,isha=info(ipa); esz,esha=info(exe); dsz,dsha=info(dmg); asz,asha=info(f'{d}/Yunlan-Muse-v0.1.1-android-arm64.apk')
           dl='https://download.lehe.loc.cc/yunlan-muse/v0.1.1'
           data={
             'app':'yunlan-muse',
@@ -41,8 +41,8 @@ jobs:
             'url':f'{dl}/Yunlan-Muse-v0.1.1.ipa',
             'windowsUrl':f'{dl}/%E4%BA%91%E6%BE%9C%20Muse_0.1.1_x64-setup.exe',
             'macosUrl':f'{dl}/Yunlan-Muse-v0.1.1-macos-universal.dmg',
-            'androidUrl':None,
-            'androidNote':'暂缺，构建中',
+            'androidUrl':f'{dl}/Yunlan-Muse-v0.1.1-android-arm64.apk',
+            'androidSizeBytes':asz,'androidSha256':asha,
             'githubUrl':'https://github.com/LeHe45/lehe-download/releases/download/v0.1.1/Yunlan-Muse-v0.1.1.ipa',
             'sizeBytes':isz,
             'sha256':isha,
