@@ -7,8 +7,9 @@
   "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.1/Yunlan-Muse-v0.1.1.ipa",
   "windowsUrl": "https://download.lehe.loc.cc/yunlan-muse/v0.1.1/%E4%BA%91%E6%BE%9C%20Muse_0.1.1_x64-setup.exe",
   "macosUrl": "https://download.lehe.loc.cc/yunlan-muse/v0.1.1/Yunlan-Muse-v0.1.1-macos-universal.dmg",
-  "androidUrl": null,
-  "androidNote": "暂缺，构建中",
+  "androidUrl": "https://download.lehe.loc.cc/yunlan-muse/v0.1.1/Yunlan-Muse-v0.1.1-android-arm64.apk",
+  "androidSizeBytes": 45198920,
+  "androidSha256": "1569e98ac6f1a64e44eb2dd5d3bd3e7c0853d5b34582dd230640e19cb66d9f3d",
   "githubUrl": "https://github.com/LeHe45/lehe-download/releases/download/v0.1.1/Yunlan-Muse-v0.1.1.ipa",
   "sizeBytes": 26513104,
   "sha256": "dfd4c0e3224f5ada12ed07606186982f37739644aa3cbf53a6cb711b6e2003f3",
@@ -16,5 +17,5 @@
   "windowsSha256": "adaaf432243c663e2c1dde8ac40f3be00dd29ac1e89f99b3f99d5073f4ae0d88",
   "macosSizeBytes": 77719695,
   "macosSha256": "b3aa0a0938473c3b86f751dc75c999ace15dbe46fb8a225285e59718c1d3a6c7",
-  "publishedAt": "2026-12-23T23:36:44Z"
+  "publishedAt": "2026-12-24T05:02:26Z"
 }
