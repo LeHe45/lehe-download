@@ -15,9 +15,28 @@ jobs:
           mkdir -p yunlan-muse/v0.1.4
           curl -fL -o yunlan-muse/v0.1.4/Yunlan-Muse-v0.1.4-windows-setup.exe $base/Yunlan-Muse-v0.1.4-windows-setup.exe
           curl -fL -o yunlan-muse/v0.1.4/Yunlan-Muse-v0.1.4-macos-universal.dmg $base/Yunlan-Muse-v0.1.4-macos-universal.dmg
-          curl -fL -o yunlan-muse/v0.1.4/Yunlan-Muse-v0.1.4-android.apk $base/Yunlan-Muse-v0.1.4-android.apk
+          curl -fL -o /tmp/orig.apk $base/Yunlan-Muse-v0.1.4-android.apk
           curl -fL -o yunlan-muse/v0.1.4/Yunlan-Muse-v0.1.4.ipa $base/Yunlan-Muse-v0.1.4.ipa
+          ls -lh yunlan-muse/v0.1.4 /tmp/orig.apk
+      - name: Strip and re-sign Android APK under 100MB
+        run: |
+          set -eux
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq llvm zipalign apksigner > /tmp/apt.log 2>&1 || (cat /tmp/apt.log; exit 1)
+          STRIP=$(ls /usr/bin/llvm-strip* | head -n1); echo $STRIP
+          rm -rf /tmp/apkx && mkdir -p /tmp/apkx
+          unzip -q /tmp/orig.apk -d /tmp/apkx
+          rm -rf /tmp/apkx/META-INF
+          find /tmp/apkx -name '*.so' -exec ls -lh {} +
+          find /tmp/apkx -name '*.so' -exec $STRIP --strip-all {} +
+          find /tmp/apkx -name '*.so' -exec ls -lh {} +
+          (cd /tmp/apkx && zip -qr /tmp/unsigned.apk .)
+          keytool -genkeypair -keystore /tmp/debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname 'CN=Android Debug,O=Android,C=US'
+          zipalign -f -p 4 /tmp/unsigned.apk /tmp/aligned.apk
+          apksigner sign --ks /tmp/debug.keystore --ks-pass pass:android --key-pass pass:android --out yunlan-muse/v0.1.4/Yunlan-Muse-v0.1.4-android.apk /tmp/aligned.apk
+          apksigner verify --verbose yunlan-muse/v0.1.4/Yunlan-Muse-v0.1.4-android.apk
           ls -lh yunlan-muse/v0.1.4
+          test $(stat -c%s yunlan-muse/v0.1.4/Yunlan-Muse-v0.1.4-android.apk) -lt 104857600
       - name: Update latest.json
         run: |
           python3 - <<'PY'
