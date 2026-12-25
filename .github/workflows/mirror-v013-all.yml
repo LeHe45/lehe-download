@@ -13,7 +13,7 @@ jobs:
           base=https://github.com/LeHe45/multi-agent-account-manager/releases/download/v0.1.3
           d=yunlan-muse/v0.1.3
           mkdir -p "$d"
-          curl -fL "$base/%E4%BA%91%E6%BE%9C%20Muse_0.1.3_x64-setup.exe" -o "$d/云澜 Muse_0.1.3_x64-setup.exe"
+          curl -fL "$base/Muse_0.1.3_x64-setup.exe" -o "$d/云澜 Muse_0.1.3_x64-setup.exe"
           curl -fL "$base/Yunlan-Muse-v0.1.3-macos-universal.dmg" -o "$d/Yunlan-Muse-v0.1.3-macos-universal.dmg"
           curl -fL "$base/Yunlan-Muse-v0.1.3-android-arm64.apk" -o "$d/Yunlan-Muse-v0.1.3-android-arm64.apk"
           ls -l "$d"
