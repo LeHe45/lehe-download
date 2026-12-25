@@ -16,7 +16,7 @@ jobs:
           curl -fL -o yunlan-muse/v0.1.4/Yunlan-Muse-v0.1.4-windows-setup.exe $base/Yunlan-Muse-v0.1.4-windows-setup.exe
           curl -fL -o yunlan-muse/v0.1.4/Yunlan-Muse-v0.1.4-macos-universal.dmg $base/Yunlan-Muse-v0.1.4-macos-universal.dmg
           curl -fL -o yunlan-muse/v0.1.4/Yunlan-Muse-v0.1.4-android.apk $base/Yunlan-Muse-v0.1.4-android.apk
-          curl -fL -o yunlan-muse/v0.1.4/Yunlan-Muse-v0.1.4.ipa $base/Yunlan-Muse-v0.1.4-ios-unsigned.ipa
+          curl -fL -o yunlan-muse/v0.1.4/Yunlan-Muse-v0.1.4.ipa $base/Yunlan-Muse-v0.1.4.ipa
           ls -lh yunlan-muse/v0.1.4
       - name: Update latest.json
         run: |
