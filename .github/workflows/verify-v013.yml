@@ -1,0 +1,42 @@
+name: verify-v013
+on:
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - shell: bash
+        run: |
+          set -eux
+          python - <<'PY'
+          import json, urllib.request
+          def head(url):
+              req = urllib.request.Request(url, method='HEAD', headers={'User-Agent':'verify'})
+              with urllib.request.urlopen(req, timeout=60) as r:
+                  return r.status, int(r.headers.get('Content-Length') or 0), r.geturl()
+          with urllib.request.urlopen('https://download.lehe.loc.cc/yunlan-muse/latest.json', timeout=60) as r:
+              j = json.load(r)
+          print(json.dumps(j, ensure_ascii=False, indent=2))
+          assert 'platformNote' not in j
+          for p in ['ios','windows','macos','android']:
+              assert j[p+'Version'] == '0.1.3', (p, j[p+'Version'])
+              status, size, final = head(j[p+'Url'])
+              print(p, status, size, j[p+'SizeBytes'], j[p+'Url'])
+              assert status == 200 and size == j[p+'SizeBytes']
+          src = {
+            'windows': 'https://github.com/LeHe45/multi-agent-account-manager/releases/download/v0.1.3/Muse_0.1.3_x64-setup.exe',
+            'macos': 'https://github.com/LeHe45/multi-agent-account-manager/releases/download/v0.1.3/Yunlan-Muse-v0.1.3-macos-universal.dmg',
+            'android': 'https://github.com/LeHe45/multi-agent-account-manager/releases/download/v0.1.3/Yunlan-Muse-v0.1.3-android-arm64.apk',
+            'ios': 'https://github.com/LeHe45/multi-agent-account-manager/releases/download/v0.1.3/Yunlan-Muse-v0.1.3.ipa',
+          }
+          for p, url in src.items():
+              status, size, final = head(url)
+              print('source', p, status, size, url)
+              assert status == 200 and size == j[p+'SizeBytes']
+          for url in ['https://lehe.loc.cc/', 'https://lehe.loc.cc/projects/yunlan-muse.html']:
+              with urllib.request.urlopen(url, timeout=60) as r:
+                  body = r.read().decode('utf-8', 'replace')
+              print(url, r.status, 'v0.1.3 count', body.count('v0.1.3'), '暂 count', body.count('暂'))
+              assert r.status == 200 and '暂为 v0.1.1' not in body and '暂保留 v0.1.1' not in body
+          print('ALL VERIFIED')
+          PY
