@@ -1,33 +1,12 @@
 {
-  "app": "yunlan-muse",
+  "app": "Yunlan Muse",
   "version": "0.1.3",
   "tag": "v0.1.3",
   "ipaUrl": "https://download.lehe.loc.cc/yunlan-muse/v0.1.3/Yunlan-Muse-v0.1.3.ipa",
   "downloadUrl": "https://download.lehe.loc.cc/yunlan-muse/v0.1.3/Yunlan-Muse-v0.1.3.ipa",
   "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.3/Yunlan-Muse-v0.1.3.ipa",
-  "windowsUrl": "https://download.lehe.loc.cc/yunlan-muse/v0.1.3/%E4%BA%91%E6%BE%9C%20Muse_0.1.3_x64-setup.exe",
-  "macosUrl": "https://download.lehe.loc.cc/yunlan-muse/v0.1.3/Yunlan-Muse-v0.1.3-macos-universal.dmg",
-  "androidUrl": "https://download.lehe.loc.cc/yunlan-muse/v0.1.3/Yunlan-Muse-v0.1.3-android-arm64.apk",
-  "androidSizeBytes": 45383240,
-  "androidSha256": "72a2c075c03e1bbef8484134108f47fe6ea1fca7e34351bcef69943f318a799b",
   "githubUrl": "https://github.com/LeHe45/multi-agent-account-manager/releases/download/v0.1.3/Yunlan-Muse-v0.1.3.ipa",
   "sizeBytes": 26821920,
   "sha256": "0a973a13c2a5820b676577c0df95f29b8f562374739030e0bc28d499a8c28d02",
-  "windowsSizeBytes": 26061132,
-  "windowsSha256": "2909494925d43e8e9926b9c4d97be7cfdbe62b35df9922749e58443bea5dabc6",
-  "macosSizeBytes": 78657619,
-  "macosSha256": "199f9aa331f4a8d6422c9d81a7605237bf416ce7b789ad610f96a1e131825c5a",
-  "publishedAt": "2026-12-25T01:16:09Z",
-  "fileName": "Yunlan-Muse-v0.1.3.ipa",
-  "iosVersion": "0.1.3",
-  "windowsVersion": "0.1.3",
-  "macosVersion": "0.1.3",
-  "androidVersion": "0.1.3",
-  "changelog": [
-    "同步上游新功能",
-    "修复弹窗图标",
-    "移除登录注册，仅保留本地同步备份",
-    "额度看板一屏适配",
-    "修复性能隐患"
-  ]
+  "publishedAt": "2026-12-24T23:33:48Z"
 }
