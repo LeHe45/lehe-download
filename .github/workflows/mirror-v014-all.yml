@@ -1,0 +1,39 @@
+name: Mirror Yunlan Muse v0.1.4 all platforms
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download v0.1.4 release assets
+        run: |
+          set -eux
+          base=https://github.com/LeHe45/multi-agent-account-manager/releases/download/v0.1.4
+          mkdir -p yunlan-muse/v0.1.4
+          curl -fL -o yunlan-muse/v0.1.4/Yunlan-Muse-v0.1.4-windows-setup.exe $base/Yunlan-Muse-v0.1.4-windows-setup.exe
+          curl -fL -o yunlan-muse/v0.1.4/Yunlan-Muse-v0.1.4-macos-universal.dmg $base/Yunlan-Muse-v0.1.4-macos-universal.dmg
+          curl -fL -o yunlan-muse/v0.1.4/Yunlan-Muse-v0.1.4-android.apk $base/Yunlan-Muse-v0.1.4-android.apk
+          curl -fL -o yunlan-muse/v0.1.4/Yunlan-Muse-v0.1.4.ipa $base/Yunlan-Muse-v0.1.4-ios-unsigned.ipa
+          ls -lh yunlan-muse/v0.1.4
+      - name: Update latest.json
+        run: |
+          python3 - <<'PY'
+          import json, hashlib, os
+          base='https://download.lehe.loc.cc/yunlan-muse/v0.1.4/'
+          def entry(fn):
+              p='yunlan-muse/v0.1.4/'+fn
+              return {'url':base+fn,'sha256':hashlib.sha256(open(p,'rb').read()).hexdigest(),'size':os.path.getsize(p)}
+          data={'version':'0.1.4','name':'Yunlan Muse','windows':entry('Yunlan-Muse-v0.1.4-windows-setup.exe'),'macos':entry('Yunlan-Muse-v0.1.4-macos-universal.dmg'),'android':entry('Yunlan-Muse-v0.1.4-android.apk'),'ios':entry('Yunlan-Muse-v0.1.4.ipa')}
+          json.dump(data,open('yunlan-muse/latest.json','w'),indent=2)
+          print(json.dumps(data,indent=2))
+          PY
+      - name: Commit mirror
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email github-actions[bot]@users.noreply.github.com
+          git add yunlan-muse/v0.1.4 yunlan-muse/latest.json
+          git commit -m 'mirror: Yunlan Muse v0.1.4 all platforms' || echo 'nothing to commit'
+          git push
