@@ -1,0 +1,58 @@
+name: Mirror Yunlan Muse v0.1.5 desktop
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/mirror-v015-desktop.yml']
+permissions:
+  contents: write
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Mirror desktop packages and update latest.json
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, urllib.request
+          base = 'https://download.lehe.loc.cc/yunlan-muse'
+          rel = 'https://github.com/LeHe45/lehe-download/releases/download/v0.1.5-desktop'
+          files = {
+              'windows': ('0.1.5', 'yunlan-muse/v0.1.5/Yunlan-Muse-v0.1.5-windows-setup.exe', 25726689, '72a9d505f0cc47d49f5baa3b0229de0eab39c92de43f8e03a6409019680468ca'),
+              'macos': ('0.1.5', 'yunlan-muse/v0.1.5/Yunlan-Muse-v0.1.5-macos-universal.dmg', 77950564, '979bf4f59e1fdd54533d6fe85f435e861bc01b9a0c46e8701d7e52b2bc1846fa'),
+          }
+          os.makedirs('yunlan-muse/v0.1.5', exist_ok=True)
+          for ver, path, size, sha in files.values():
+              urllib.request.urlretrieve(rel + '/' + os.path.basename(path), path)
+              data = open(path, 'rb').read()
+              assert len(data) == size, (path, len(data))
+              assert hashlib.sha256(data).hexdigest() == sha, path
+          def entry(ver, path):
+              data = open(path, 'rb').read()
+              return {'version': ver, 'url': base + '/' + path[len('yunlan-muse/'):], 'sha256': hashlib.sha256(data).hexdigest(), 'size': len(data)}
+          win = entry(*files['windows'][:2])
+          mac = entry(*files['macos'][:2])
+          apk = entry('0.1.4', 'yunlan-muse/v0.1.4/Yunlan-Muse-v0.1.4-android.apk')
+          ipa = entry('0.1.4', 'yunlan-muse/v0.1.4/Yunlan-Muse-v0.1.4.ipa')
+          old = json.load(open('yunlan-muse/latest.json'))
+          manifest = {
+              'name': 'Yunlan Muse',
+              'version': '0.1.4',
+              'desktopVersion': '0.1.5',
+              'mobileVersion': '0.1.4',
+              'windows': win, 'macos': mac, 'android': apk, 'ios': ipa,
+              'platforms': {'windows': win, 'macos': mac, 'android': apk, 'ios': ipa},
+              'url': ipa['url'], 'sha256': ipa['sha256'], 'size': ipa['size'],
+              'githubUrl': old.get('githubUrl', 'https://github.com/LeHe45/multi-agent-account-manager/releases/download/v0.1.4/Yunlan-Muse-v0.1.4.ipa'),
+          }
+          with open('yunlan-muse/latest.json', 'w') as f:
+              json.dump(manifest, f, ensure_ascii=False, indent=2)
+              f.write('\n')
+          print(json.dumps(manifest, ensure_ascii=False, indent=2))
+          PY
+      - name: Commit mirror update
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add yunlan-muse/v0.1.5 yunlan-muse/latest.json
+          git diff --cached --quiet || git commit -m "Mirror Yunlan Muse v0.1.5 desktop (Windows/macOS); latest.json desktop 0.1.5 mobile 0.1.4"
+          git push
