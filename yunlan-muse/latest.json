@@ -1,24 +1,12 @@
 {
+  "app": "Yunlan Muse",
   "version": "0.1.4",
-  "name": "Yunlan Muse",
-  "windows": {
-    "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.4/Yunlan-Muse-v0.1.4-windows-setup.exe",
-    "sha256": "754605e36da01a5a9a876728c3d6d0f451933d8ae8537603d021663c82dde43a",
-    "size": 25487089
-  },
-  "macos": {
-    "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.4/Yunlan-Muse-v0.1.4-macos-universal.dmg",
-    "sha256": "40216a07dd1328938e4f094a0c0864538d565fe0667e7ba7f6a14995f1af34bc",
-    "size": 77182015
-  },
-  "android": {
-    "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.4/Yunlan-Muse-v0.1.4-android.apk",
-    "sha256": "fe3ec778b8085e772291a4b4a1d92372768582364b7023267870fefc7313ddaa",
-    "size": 45411912
-  },
-  "ios": {
-    "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.4/Yunlan-Muse-v0.1.4.ipa",
-    "sha256": "3286a7d410b514fe35ac79e8c844dcac24ffa19f58f402587c8e426ad1221e6c",
-    "size": 26566097
-  }
+  "tag": "v0.1.4",
+  "ipaUrl": "https://download.lehe.loc.cc/yunlan-muse/v0.1.4/Yunlan-Muse-v0.1.4.ipa",
+  "downloadUrl": "https://download.lehe.loc.cc/yunlan-muse/v0.1.4/Yunlan-Muse-v0.1.4.ipa",
+  "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.4/Yunlan-Muse-v0.1.4.ipa",
+  "githubUrl": "https://github.com/LeHe45/multi-agent-account-manager/releases/download/v0.1.4/Yunlan-Muse-v0.1.4.ipa",
+  "sizeBytes": 26566097,
+  "sha256": "3286a7d410b514fe35ac79e8c844dcac24ffa19f58f402587c8e426ad1221e6c",
+  "publishedAt": "2026-12-25T10:46:51Z"
 }
