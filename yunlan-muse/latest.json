@@ -13,18 +13,12 @@
   },
   "android": {
     "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.4/Yunlan-Muse-v0.1.4-android.apk",
-    "sha256": "2ca5e57f626e276dde8ec4930e362eec475ed9bd0479fbfa5bc2c1f36e864caf",
-    "size": 32998363
+    "sha256": "fe3ec778b8085e772291a4b4a1d92372768582364b7023267870fefc7313ddaa",
+    "size": 45411912
   },
   "ios": {
     "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.4/Yunlan-Muse-v0.1.4.ipa",
     "sha256": "3286a7d410b514fe35ac79e8c844dcac24ffa19f58f402587c8e426ad1221e6c",
     "size": 26566097
-  },
-  "platforms": {
-    "android": {
-      "sha256": "fe3ec778b8085e772291a4b4a1d92372768582364b7023267870fefc7313ddaa",
-      "size": 45411912
-    }
   }
 }
