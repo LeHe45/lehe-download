@@ -10,7 +10,7 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Sync latest Yunlan IPA
+      - name: Sync latest Yunlan IPA (merge latest.json, keep desktop fields)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -26,12 +26,37 @@ jobs:
           if not dest.exists() or dest.stat().st_size != asset["size"]:
               urllib.request.urlretrieve(asset["browser_download_url"], dest)
           sha = hashlib.sha256(dest.read_bytes()).hexdigest()
+          size = dest.stat().st_size
           ipa_url = f"https://download.lehe.loc.cc/yunlan-muse/{tag}/Yunlan-Muse-{tag}.ipa"
-          manifest = {"app": "Yunlan Muse", "version": ver, "tag": tag, "ipaUrl": ipa_url, "downloadUrl": ipa_url, "url": ipa_url, "githubUrl": asset["browser_download_url"], "sizeBytes": dest.stat().st_size, "sha256": sha, "publishedAt": rel["published_at"]}
-          pathlib.Path("yunlan-muse/latest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
-          html = f'<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>云澜 Muse IPA 下载</title><meta http-equiv="refresh" content="0;url=/yunlan-muse/{tag}/Yunlan-Muse-{tag}.ipa"></head><body><p>正在下载云澜 Muse {tag} IPA...</p><p><a href="/yunlan-muse/{tag}/Yunlan-Muse-{tag}.ipa">点击下载 Yunlan-Muse-{tag}.ipa</a></p><p><a href="/yunlan-muse/latest.json">latest.json</a></p><script>location.replace("/yunlan-muse/{tag}/Yunlan-Muse-{tag}.ipa")</script></body></html>\n'
+          p = pathlib.Path("yunlan-muse/latest.json")
+          try:
+              manifest = json.loads(p.read_text())
+          except Exception:
+              manifest = {}
+          # Merge: update mobile/iOS fields only; preserve desktop (windows/macos/desktopVersion) and android entries.
+          manifest["name"] = "Yunlan Muse"
+          manifest["app"] = "Yunlan Muse"
+          manifest["version"] = ver
+          manifest["mobileVersion"] = ver
+          manifest["tag"] = tag
+          ios = {"version": ver, "url": ipa_url, "sha256": sha, "size": size}
+          manifest["ios"] = ios
+          platforms = manifest.get("platforms") or {}
+          for k in ("windows", "macos", "android"):
+              if k in manifest and k not in platforms:
+                  platforms[k] = manifest[k]
+          platforms["ios"] = ios
+          manifest["platforms"] = platforms
+          manifest["ipaUrl"] = ipa_url
+          manifest["downloadUrl"] = ipa_url
+          manifest["url"] = ipa_url
+          manifest["sha256"] = sha
+          manifest["size"] = size
+          manifest["githubUrl"] = asset["browser_download_url"]
+          p.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
+          html = f'<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>云澜 Muse IPA 下载</title><meta http-equiv="refresh" content="0;url={ipa_url}"></head><body><p>正在跳转到 <a href="{ipa_url}">云澜 Muse {tag} IPA</a> …</p></body></html>'
           pathlib.Path("index.html").write_text(html)
-          print(manifest)
+          print(json.dumps(manifest, ensure_ascii=False, indent=2))
           PY
       - name: Commit changes
         run: |
