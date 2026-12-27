@@ -6,14 +6,14 @@
   "windows": {
     "version": "0.1.5",
     "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.5/Yunlan-Muse-v0.1.5-windows-setup.exe",
-    "sha256": "99087e5eb3480acdae1ded6d7d5da2da4be66d1a209af2d21a7194fc01327478",
-    "size": 26063395
+    "sha256": "0db4c436b349cbaa93475b6cfbeb833336aca77e152c41756ea8f59e7a2d76db",
+    "size": 26036957
   },
   "macos": {
     "version": "0.1.5",
     "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.5/Yunlan-Muse-v0.1.5-macos-universal.dmg",
-    "sha256": "c19a790cd174533b28def693e0147a9fc51924b6d0942c22107ae34ccae5da57",
-    "size": 77914098
+    "sha256": "b9338a198b64238b0b7897b8679798f46c55d98fda955cc8fd042cbe89b1ca08",
+    "size": 77902960
   },
   "android": {
     "version": "0.1.4",
@@ -31,14 +31,14 @@
     "windows": {
       "version": "0.1.5",
       "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.5/Yunlan-Muse-v0.1.5-windows-setup.exe",
-      "sha256": "99087e5eb3480acdae1ded6d7d5da2da4be66d1a209af2d21a7194fc01327478",
-      "size": 26063395
+      "sha256": "0db4c436b349cbaa93475b6cfbeb833336aca77e152c41756ea8f59e7a2d76db",
+      "size": 26036957
     },
     "macos": {
       "version": "0.1.5",
       "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.5/Yunlan-Muse-v0.1.5-macos-universal.dmg",
-      "sha256": "c19a790cd174533b28def693e0147a9fc51924b6d0942c22107ae34ccae5da57",
-      "size": 77914098
+      "sha256": "b9338a198b64238b0b7897b8679798f46c55d98fda955cc8fd042cbe89b1ca08",
+      "size": 77902960
     },
     "android": {
       "version": "0.1.4",
