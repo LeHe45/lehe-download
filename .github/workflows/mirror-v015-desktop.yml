@@ -17,8 +17,8 @@ jobs:
           base = 'https://download.lehe.loc.cc/yunlan-muse'
           rel = 'https://github.com/LeHe45/lehe-download/releases/download/v0.1.5-desktop'
           files = {
-              'windows': ('0.1.5', 'yunlan-muse/v0.1.5/Yunlan-Muse-v0.1.5-windows-setup.exe', 25726689, '72a9d505f0cc47d49f5baa3b0229de0eab39c92de43f8e03a6409019680468ca'),
-              'macos': ('0.1.5', 'yunlan-muse/v0.1.5/Yunlan-Muse-v0.1.5-macos-universal.dmg', 77950564, '979bf4f59e1fdd54533d6fe85f435e861bc01b9a0c46e8701d7e52b2bc1846fa'),
+              'windows': ('0.1.5', 'yunlan-muse/v0.1.5/Yunlan-Muse-v0.1.5-windows-setup.exe', 26063395, '99087e5eb3480acdae1ded6d7d5da2da4be66d1a209af2d21a7194fc01327478'),
+              'macos': ('0.1.5', 'yunlan-muse/v0.1.5/Yunlan-Muse-v0.1.5-macos-universal.dmg', 77914098, 'c19a790cd174533b28def693e0147a9fc51924b6d0942c22107ae34ccae5da57'),
           }
           os.makedirs('yunlan-muse/v0.1.5', exist_ok=True)
           for ver, path, size, sha in files.values():
