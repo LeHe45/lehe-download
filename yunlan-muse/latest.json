@@ -6,14 +6,14 @@
   "windows": {
     "version": "0.1.5",
     "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.5/Yunlan-Muse-v0.1.5-windows-setup.exe",
-    "sha256": "72a9d505f0cc47d49f5baa3b0229de0eab39c92de43f8e03a6409019680468ca",
-    "size": 25726689
+    "sha256": "99087e5eb3480acdae1ded6d7d5da2da4be66d1a209af2d21a7194fc01327478",
+    "size": 26063395
   },
   "macos": {
     "version": "0.1.5",
     "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.5/Yunlan-Muse-v0.1.5-macos-universal.dmg",
-    "sha256": "979bf4f59e1fdd54533d6fe85f435e861bc01b9a0c46e8701d7e52b2bc1846fa",
-    "size": 77950564
+    "sha256": "c19a790cd174533b28def693e0147a9fc51924b6d0942c22107ae34ccae5da57",
+    "size": 77914098
   },
   "android": {
     "version": "0.1.4",
@@ -31,14 +31,14 @@
     "windows": {
       "version": "0.1.5",
       "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.5/Yunlan-Muse-v0.1.5-windows-setup.exe",
-      "sha256": "72a9d505f0cc47d49f5baa3b0229de0eab39c92de43f8e03a6409019680468ca",
-      "size": 25726689
+      "sha256": "99087e5eb3480acdae1ded6d7d5da2da4be66d1a209af2d21a7194fc01327478",
+      "size": 26063395
     },
     "macos": {
       "version": "0.1.5",
       "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.5/Yunlan-Muse-v0.1.5-macos-universal.dmg",
-      "sha256": "979bf4f59e1fdd54533d6fe85f435e861bc01b9a0c46e8701d7e52b2bc1846fa",
-      "size": 77950564
+      "sha256": "c19a790cd174533b28def693e0147a9fc51924b6d0942c22107ae34ccae5da57",
+      "size": 77914098
     },
     "android": {
       "version": "0.1.4",
@@ -56,9 +56,5 @@
   "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.4/Yunlan-Muse-v0.1.4.ipa",
   "sha256": "3286a7d410b514fe35ac79e8c844dcac24ffa19f58f402587c8e426ad1221e6c",
   "size": 26566097,
-  "githubUrl": "https://github.com/LeHe45/multi-agent-account-manager/releases/download/v0.1.4/Yunlan-Muse-v0.1.4.ipa",
-  "app": "Yunlan Muse",
-  "tag": "v0.1.4",
-  "ipaUrl": "https://download.lehe.loc.cc/yunlan-muse/v0.1.4/Yunlan-Muse-v0.1.4.ipa",
-  "downloadUrl": "https://download.lehe.loc.cc/yunlan-muse/v0.1.4/Yunlan-Muse-v0.1.4.ipa"
+  "githubUrl": "https://github.com/LeHe45/multi-agent-account-manager/releases/download/v0.1.4/Yunlan-Muse-v0.1.4.ipa"
 }
