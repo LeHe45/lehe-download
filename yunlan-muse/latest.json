@@ -6,20 +6,20 @@
   "windows": {
     "version": "0.1.5",
     "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.5/Yunlan-Muse-v0.1.5-windows-setup.exe",
-    "sha256": "0db4c436b349cbaa93475b6cfbeb833336aca77e152c41756ea8f59e7a2d76db",
-    "size": 26036957
+    "sha256": "f299b5ba0f44fe93e59a6d050a901583d7f1f3abcbf175f34b1a66907f309ab0",
+    "size": 25950365
   },
   "macos": {
     "version": "0.1.5",
     "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.5/Yunlan-Muse-v0.1.5-macos-universal.dmg",
-    "sha256": "b9338a198b64238b0b7897b8679798f46c55d98fda955cc8fd042cbe89b1ca08",
-    "size": 77902960
+    "sha256": "ea85d22f6fd7a8e6b0851821be1cbaf2ce9df29293d44ed9c6f3458f5dc6fb19",
+    "size": 78031689
   },
   "android": {
-    "version": "0.1.4",
-    "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.4/Yunlan-Muse-v0.1.4-android.apk",
-    "sha256": "fe3ec778b8085e772291a4b4a1d92372768582364b7023267870fefc7313ddaa",
-    "size": 45411912
+    "version": "0.1.5",
+    "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.5/Yunlan-Muse-v0.1.5-android.apk",
+    "sha256": "45fa8fcd4df003783c927732502a68f0c46e1647d03e70341c8fd0bfb4a294be",
+    "size": 45661768
   },
   "ios": {
     "version": "0.1.4",
@@ -31,20 +31,20 @@
     "windows": {
       "version": "0.1.5",
       "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.5/Yunlan-Muse-v0.1.5-windows-setup.exe",
-      "sha256": "0db4c436b349cbaa93475b6cfbeb833336aca77e152c41756ea8f59e7a2d76db",
-      "size": 26036957
+      "sha256": "f299b5ba0f44fe93e59a6d050a901583d7f1f3abcbf175f34b1a66907f309ab0",
+      "size": 25950365
     },
     "macos": {
       "version": "0.1.5",
       "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.5/Yunlan-Muse-v0.1.5-macos-universal.dmg",
-      "sha256": "b9338a198b64238b0b7897b8679798f46c55d98fda955cc8fd042cbe89b1ca08",
-      "size": 77902960
+      "sha256": "ea85d22f6fd7a8e6b0851821be1cbaf2ce9df29293d44ed9c6f3458f5dc6fb19",
+      "size": 78031689
     },
     "android": {
-      "version": "0.1.4",
-      "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.4/Yunlan-Muse-v0.1.4-android.apk",
-      "sha256": "fe3ec778b8085e772291a4b4a1d92372768582364b7023267870fefc7313ddaa",
-      "size": 45411912
+      "version": "0.1.5",
+      "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.5/Yunlan-Muse-v0.1.5-android.apk",
+      "sha256": "45fa8fcd4df003783c927732502a68f0c46e1647d03e70341c8fd0bfb4a294be",
+      "size": 45661768
     },
     "ios": {
       "version": "0.1.4",
@@ -56,5 +56,6 @@
   "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.4/Yunlan-Muse-v0.1.4.ipa",
   "sha256": "3286a7d410b514fe35ac79e8c844dcac24ffa19f58f402587c8e426ad1221e6c",
   "size": 26566097,
-  "githubUrl": "https://github.com/LeHe45/multi-agent-account-manager/releases/download/v0.1.4/Yunlan-Muse-v0.1.4.ipa"
+  "githubUrl": "https://github.com/LeHe45/multi-agent-account-manager/releases/download/v0.1.4/Yunlan-Muse-v0.1.4.ipa",
+  "androidVersion": "0.1.5"
 }
