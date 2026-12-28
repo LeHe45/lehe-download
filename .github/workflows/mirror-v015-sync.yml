@@ -17,7 +17,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/rel yunlan-muse/v0.1.5
-          gh release download v0.1.5-all --repo LeHe45/lehe-download --dir /tmp/rel --clobber --pattern '*setup.exe' --pattern '*.dmg' --pattern '*android.apk' --pattern '*ios.ipa' --pattern 'Yunlan-Muse-v0.1.5.ipa'
+          gh release download v0.1.5-all --repo LeHe45/lehe-download --dir /tmp/rel --clobber --pattern 'browser-download-*'
           ls -lh /tmp/rel
           python3 - <<'PY'
           import glob, hashlib, json, os, shutil
@@ -26,10 +26,10 @@ jobs:
               assert len(cands) == 1, (pattern, size, glob.glob(pattern))
               return cands[0]
           pairs = [
-              (pick('/tmp/rel/*setup.exe', 25688838), 'windows', 'Yunlan-Muse-v0.1.5-windows-setup.exe'),
-              (pick('/tmp/rel/*.dmg', 77959130), 'macos', 'Yunlan-Muse-v0.1.5-macos-universal.dmg'),
-              (pick('/tmp/rel/*android.apk', 45669960), 'android', 'Yunlan-Muse-v0.1.5-android.apk'),
-              (pick('/tmp/rel/*ios.ipa', 21325197), 'ios', 'Yunlan-Muse-v0.1.5.ipa'),
+              (pick('/tmp/rel/browser-download-*setup.exe', 25688838), 'windows', 'Yunlan-Muse-v0.1.5-windows-setup.exe'),
+              (pick('/tmp/rel/browser-download-*.dmg', 77959130), 'macos', 'Yunlan-Muse-v0.1.5-macos-universal.dmg'),
+              (pick('/tmp/rel/browser-download-*android.apk', 45669960), 'android', 'Yunlan-Muse-v0.1.5-android.apk'),
+              (pick('/tmp/rel/browser-download-*ios.ipa', 21325197), 'ios', 'Yunlan-Muse-v0.1.5.ipa'),
           ]
           platforms = {}
           for src, key, name in pairs:
