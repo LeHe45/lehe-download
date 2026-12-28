@@ -1,0 +1,30 @@
+{
+  "version": "0.1.5",
+  "notes": "GitHub authorization, speed test, TUN, cloud browser, command center, cloud phone, full-platform gateway.",
+  "platforms": {
+    "windows": {
+      "version": "0.1.5",
+      "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.5/Yunlan-Muse-v0.1.5-windows-setup.exe",
+      "size": 25688838,
+      "sha256": "fdbfb1d98dbb91b6d58c65d062182937fad70f7395ef70e1f771f10cd123b943"
+    },
+    "macos": {
+      "version": "0.1.5",
+      "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.5/Yunlan-Muse-v0.1.5-macos-universal.dmg",
+      "size": 77959130,
+      "sha256": "42f8e5a5a208a7fbfb96fec60a1dc887ebdde8e0e1fbc4866fd4bb29610c982f"
+    },
+    "android": {
+      "version": "0.1.5",
+      "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.5/Yunlan-Muse-v0.1.5-android.apk",
+      "size": 45669960,
+      "sha256": "159dc3fac84ec223142eb6b15348d1656bf9bc472a2f4ec7a1e95a0c4c450ccd"
+    },
+    "ios": {
+      "version": "0.1.5",
+      "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.5/Yunlan-Muse-v0.1.5.ipa",
+      "size": 21325197,
+      "sha256": "0255fbd635b7a456cb0dbb78474f6ff40e9ba140710b11f4138893a12ed7f388"
+    }
+  }
+}

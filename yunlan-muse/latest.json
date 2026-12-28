@@ -1,41 +1,30 @@
 {
-  "name": "云澜 Muse",
   "version": "0.1.5",
-  "desktopVersion": "0.1.5",
-  "mobileVersion": "0.1.5",
-  "notes": "v0.1.5 2026-12-28 热更新：GitHub 授权、测速、TUN、云浏览器、指挥官。",
+  "notes": "GitHub authorization, speed test, TUN, cloud browser, command center, cloud phone, full-platform gateway.",
   "platforms": {
     "windows": {
-      "name": "Windows",
       "version": "0.1.5",
-      "fileName": "Yunlan-Muse-v0.1.5-windows-setup.exe",
       "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.5/Yunlan-Muse-v0.1.5-windows-setup.exe",
-      "size": 25706931,
-      "sha256": "feee58022664627231261b1bc611a24d655b94039e642aa609ccae2a0e4d07cd"
+      "size": 25688838,
+      "sha256": "fdbfb1d98dbb91b6d58c65d062182937fad70f7395ef70e1f771f10cd123b943"
     },
     "macos": {
-      "name": "macOS",
       "version": "0.1.5",
-      "fileName": "Yunlan-Muse-v0.1.5-macos-universal.dmg",
       "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.5/Yunlan-Muse-v0.1.5-macos-universal.dmg",
-      "size": 78676628,
-      "sha256": "9d0b71d2fdb9d4146476c8a5657d7810f4e0746b59035831f5055edbfb039bf1"
+      "size": 77959130,
+      "sha256": "42f8e5a5a208a7fbfb96fec60a1dc887ebdde8e0e1fbc4866fd4bb29610c982f"
     },
     "android": {
-      "name": "Android",
       "version": "0.1.5",
-      "fileName": "Yunlan-Muse-v0.1.5-android.apk",
       "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.5/Yunlan-Muse-v0.1.5-android.apk",
       "size": 45669960,
-      "sha256": "8708ca95987a9a84cc76b60c14ade5ae84613b604ca0f88353986ce93579251c"
+      "sha256": "159dc3fac84ec223142eb6b15348d1656bf9bc472a2f4ec7a1e95a0c4c450ccd"
     },
     "ios": {
-      "name": "iOS",
       "version": "0.1.5",
-      "fileName": "Yunlan-Muse-v0.1.5.ipa",
       "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.5/Yunlan-Muse-v0.1.5.ipa",
-      "size": 16711077,
-      "sha256": "ed787bc89f1df9d2e7735d26f21ef71d05725fdd742398ccf5feb6bbf3111dc5"
+      "size": 21325197,
+      "sha256": "0255fbd635b7a456cb0dbb78474f6ff40e9ba140710b11f4138893a12ed7f388"
     }
   }
 }
