@@ -1,8 +1,8 @@
 {
   "name": "Yunlan Muse",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "desktopVersion": "0.1.5",
-  "mobileVersion": "0.1.4",
+  "mobileVersion": "0.1.5",
   "windows": {
     "version": "0.1.5",
     "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.5/Yunlan-Muse-v0.1.5-windows-setup.exe",
@@ -22,10 +22,10 @@
     "size": 45661768
   },
   "ios": {
-    "version": "0.1.4",
-    "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.4/Yunlan-Muse-v0.1.4.ipa",
-    "sha256": "3286a7d410b514fe35ac79e8c844dcac24ffa19f58f402587c8e426ad1221e6c",
-    "size": 26566097
+    "version": "0.1.5",
+    "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.5/Yunlan-Muse-v0.1.5.ipa",
+    "sha256": "2d39d0c6b006cdd201e8e61cb9baacec8a09cd0c3ce9e24e7a0cf57e4027bbf1",
+    "size": 16709296
   },
   "platforms": {
     "windows": {
@@ -47,15 +47,16 @@
       "size": 45661768
     },
     "ios": {
-      "version": "0.1.4",
-      "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.4/Yunlan-Muse-v0.1.4.ipa",
-      "sha256": "3286a7d410b514fe35ac79e8c844dcac24ffa19f58f402587c8e426ad1221e6c",
-      "size": 26566097
+      "version": "0.1.5",
+      "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.5/Yunlan-Muse-v0.1.5.ipa",
+      "sha256": "2d39d0c6b006cdd201e8e61cb9baacec8a09cd0c3ce9e24e7a0cf57e4027bbf1",
+      "size": 16709296
     }
   },
-  "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.4/Yunlan-Muse-v0.1.4.ipa",
-  "sha256": "3286a7d410b514fe35ac79e8c844dcac24ffa19f58f402587c8e426ad1221e6c",
-  "size": 26566097,
-  "githubUrl": "https://github.com/LeHe45/multi-agent-account-manager/releases/download/v0.1.4/Yunlan-Muse-v0.1.4.ipa",
-  "androidVersion": "0.1.5"
+  "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.5/Yunlan-Muse-v0.1.5.ipa",
+  "sha256": "2d39d0c6b006cdd201e8e61cb9baacec8a09cd0c3ce9e24e7a0cf57e4027bbf1",
+  "size": 16709296,
+  "githubUrl": "https://download.lehe.loc.cc/yunlan-muse/v0.1.5/Yunlan-Muse-v0.1.5.ipa",
+  "androidVersion": "0.1.5",
+  "iosVersion": "0.1.5"
 }
