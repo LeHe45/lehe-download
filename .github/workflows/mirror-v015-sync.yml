@@ -10,14 +10,14 @@ jobs:
   mirror:
     runs-on: ubuntu-latest
     env:
-      GH_TOKEN: ${{ secrets.YUNLAN_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
       - name: Download four packages from private release and mirror
         run: |
           set -euo pipefail
           mkdir -p /tmp/rel yunlan-muse/v0.1.5
-          gh release download v0.1.5 --repo LeHe45/yunlan-muse-pro --dir /tmp/rel --clobber --pattern '*.exe' --pattern '*.dmg' --pattern 'Yunlan-Muse-v0.1.5-android.apk' --pattern 'Yunlan-Muse-v0.1.5.ipa'
+          gh release download v0.1.5-all --repo LeHe45/lehe-download --dir /tmp/rel --clobber --pattern '*.exe' --pattern '*.dmg' --pattern 'Yunlan-Muse-v0.1.5-android.apk' --pattern 'Yunlan-Muse-v0.1.5.ipa'
           ls -lh /tmp/rel
           python3 - <<'PY'
           import glob, hashlib, json, os, shutil
