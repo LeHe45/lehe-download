@@ -1,5 +1,6 @@
 {
   "name": "云澜 Muse",
+  "version": "0.1.5",
   "desktopVersion": "0.1.5",
   "mobileVersion": "0.1.5",
   "notes": "v0.1.5 2026-12-28 热更新：GitHub 授权、测速、TUN、云浏览器、指挥官。",
