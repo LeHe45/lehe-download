@@ -13,19 +13,23 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
-      - name: Download four packages from private release and mirror
+      - name: Download four packages from release and mirror
         run: |
           set -euo pipefail
           mkdir -p /tmp/rel yunlan-muse/v0.1.5
-          gh release download v0.1.5-all --repo LeHe45/lehe-download --dir /tmp/rel --clobber --pattern '*.exe' --pattern '*.dmg' --pattern 'Yunlan-Muse-v0.1.5-android.apk' --pattern 'Yunlan-Muse-v0.1.5.ipa'
+          gh release download v0.1.5-all --repo LeHe45/lehe-download --dir /tmp/rel --clobber --pattern '*setup.exe' --pattern '*.dmg' --pattern '*android.apk' --pattern '*ios.ipa' --pattern 'Yunlan-Muse-v0.1.5.ipa'
           ls -lh /tmp/rel
           python3 - <<'PY'
           import glob, hashlib, json, os, shutil
+          def pick(pattern, size):
+              cands = [p for p in glob.glob(pattern) if os.path.getsize(p) == size]
+              assert len(cands) == 1, (pattern, size, glob.glob(pattern))
+              return cands[0]
           pairs = [
-              (glob.glob('/tmp/rel/*.exe')[0], 'windows', 'Yunlan-Muse-v0.1.5-windows-setup.exe'),
-              (glob.glob('/tmp/rel/*.dmg')[0], 'macos', 'Yunlan-Muse-v0.1.5-macos-universal.dmg'),
-              ('/tmp/rel/Yunlan-Muse-v0.1.5-android.apk', 'android', 'Yunlan-Muse-v0.1.5-android.apk'),
-              ('/tmp/rel/Yunlan-Muse-v0.1.5.ipa', 'ios', 'Yunlan-Muse-v0.1.5.ipa'),
+              (pick('/tmp/rel/*setup.exe', 25688838), 'windows', 'Yunlan-Muse-v0.1.5-windows-setup.exe'),
+              (pick('/tmp/rel/*.dmg', 77959130), 'macos', 'Yunlan-Muse-v0.1.5-macos-universal.dmg'),
+              (pick('/tmp/rel/*android.apk', 45669960), 'android', 'Yunlan-Muse-v0.1.5-android.apk'),
+              (pick('/tmp/rel/*ios.ipa', 21325197), 'ios', 'Yunlan-Muse-v0.1.5.ipa'),
           ]
           platforms = {}
           for src, key, name in pairs:
@@ -34,7 +38,6 @@ jobs:
               data = open(dst, 'rb').read()
               sha = hashlib.sha256(data).hexdigest()
               print(name, len(data), sha)
-              assert len(data) > 1000000
               platforms[key] = {'version': '0.1.5', 'url': 'https://download.lehe.loc.cc/' + dst, 'size': len(data), 'sha256': sha}
           latest = {'version': '0.1.5', 'notes': 'GitHub authorization, speed test, TUN, cloud browser, command center, cloud phone, full-platform gateway.', 'platforms': platforms}
           payload = json.dumps(latest, ensure_ascii=False, indent=2)
@@ -45,5 +48,5 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
           git add yunlan-muse/v0.1.5 yunlan-muse/latest.json latest.json
-          git commit -m 'mirror: v0.1.5 hot update packages (windows/macos/android/ios)' || echo 'nothing to commit'
+          git commit -m 'mirror: v0.1.5 rebuilt packages (windows/macos/android/ios)' || echo 'nothing to commit'
           git push
