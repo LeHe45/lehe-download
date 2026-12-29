@@ -18,18 +18,19 @@ jobs:
           set -euo pipefail
           mkdir -p /tmp/rel yunlan-muse/v0.1.6
           gh release download v0.1.6-all --repo LeHe45/lehe-download --dir /tmp/rel --clobber
+          for z in /tmp/rel/*.zip; do [ -e "$z" ] && unzip -o -q "$z" -d /tmp/rel; done
           ls -lh /tmp/rel
           python3 - <<'PY'
           import glob, hashlib, json, os, shutil
-          def pick(pattern, size):
-              cands = [p for p in glob.glob(pattern) if os.path.getsize(p) > 1000000]
-              assert len(cands) == 1, (pattern, size, glob.glob(pattern))
+          def pick(pattern):
+              cands = [p for p in glob.glob(pattern, recursive=True) if os.path.isfile(p) and os.path.getsize(p) > 1000000]
+              assert len(cands) == 1, (pattern, cands)
               return cands[0]
           pairs = [
-            (pick('/tmp/rel/Muse_*setup.exe', 26039830), 'windows', 'Yunlan-Muse-v0.1.6-windows-setup.exe'),
-            (pick('/tmp/rel/account-manager-*.dmg', 78041354), 'macos', 'Yunlan-Muse-v0.1.6-macos-universal.dmg'),
-            (pick('/tmp/rel/Yunlan-Muse-v0.1.6-android.apk', 45674056), 'android', 'Yunlan-Muse-v0.1.6-android.apk'),
-            (pick('/tmp/rel/Yunlan-Muse-v0.1.6-ios.ipa', 21328321), 'ios', 'Yunlan-Muse-v0.1.6.ipa'),
+              (pick('/tmp/rel/**/*setup.exe'), 'windows', 'Yunlan-Muse-v0.1.6-windows-setup.exe'),
+              (pick('/tmp/rel/**/*.dmg'), 'macos', 'Yunlan-Muse-v0.1.6-macos-universal.dmg'),
+              (pick('/tmp/rel/**/*.apk'), 'android', 'Yunlan-Muse-v0.1.6-android.apk'),
+              (pick('/tmp/rel/**/*.ipa'), 'ios', 'Yunlan-Muse-v0.1.6.ipa'),
           ]
           platforms = {}
           for src, key, name in pairs:
