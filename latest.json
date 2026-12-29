@@ -1,30 +1,30 @@
 {
-  "version": "0.1.5",
-  "notes": "2026-12-29 hotfix: multi-account switching cross-account guard, group progress bar fix, steadier sync (cookie cleanup/dedupe, group attachment merge). GitHub authorization, speed test, TUN, cloud browser, command center, cloud phone, full-platform accounts and mirror downloads.",
+  "version": "0.1.6",
+  "notes": "v0.1.6：修复设置页变形与滑动问题，补全中文汉化，新增应用内推送。四端同步发布。",
   "platforms": {
     "windows": {
-      "version": "0.1.5",
-      "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.5/Yunlan-Muse-v0.1.5-windows-setup.exe",
-      "size": 26039830,
-      "sha256": "dd9118ee622741d9132f169bcddd9e4e82723016f767a647c6dcf925d21d9be6"
+      "version": "0.1.6",
+      "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.6/Yunlan-Muse-v0.1.6-windows-setup.exe",
+      "size": 26033370,
+      "sha256": "f01bc0885e43151cfde43e35d4e7c72e702fe2420bf6037372bd71c5e955e401"
     },
     "macos": {
-      "version": "0.1.5",
-      "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.5/Yunlan-Muse-v0.1.5-macos-universal.dmg",
-      "size": 78041354,
-      "sha256": "45423e1893a46bea098d2edc5cad72d7212d5d9795586637e164230ba16c502d"
+      "version": "0.1.6",
+      "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.6/Yunlan-Muse-v0.1.6-macos-universal.dmg",
+      "size": 78048376,
+      "sha256": "9a39ad7b812ca1589f0cca40abf7030bd9b91e066bdf4887c1ba81e5f723a56b"
     },
     "android": {
-      "version": "0.1.5",
-      "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.5/Yunlan-Muse-v0.1.5-android.apk",
+      "version": "0.1.6",
+      "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.6/Yunlan-Muse-v0.1.6-android.apk",
       "size": 45674056,
-      "sha256": "eb877a7400eeabea5a69cadfe17c0bd0f0519772056105a7f26a39c8f44653ff"
+      "sha256": "884f34088c6e4b9ac990dda18a7ab416e70ba7cd04f790c1de6d42f560a6bc7a"
     },
     "ios": {
-      "version": "0.1.5",
-      "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.5/Yunlan-Muse-v0.1.5.ipa",
-      "size": 21328321,
-      "sha256": "73755820b3e827d87b41e4654396e6180829ae674db48be0dcc242711811502e"
+      "version": "0.1.6",
+      "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.6/Yunlan-Muse-v0.1.6.ipa",
+      "size": 21328217,
+      "sha256": "9c05a5b04faa67e0112a692bb8ab7767b66abd3ab9f93304dc8eec076a20b1fb"
     }
   }
 }
