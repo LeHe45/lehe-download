@@ -17,7 +17,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/rel yunlan-muse/v0.1.5
-          gh release download v0.1.5-all --repo LeHe45/lehe-download --dir /tmp/rel --clobber --pattern 'browser-download-*'
+          gh release download v0.1.5-all --repo LeHe45/lehe-download --dir /tmp/rel --clobber
           ls -lh /tmp/rel
           python3 - <<'PY'
           import glob, hashlib, json, os, shutil
@@ -26,10 +26,10 @@ jobs:
               assert len(cands) == 1, (pattern, size, glob.glob(pattern))
               return cands[0]
           pairs = [
-              (pick('/tmp/rel/browser-download-*setup.exe', 25688838), 'windows', 'Yunlan-Muse-v0.1.5-windows-setup.exe'),
-              (pick('/tmp/rel/browser-download-*.dmg', 77959130), 'macos', 'Yunlan-Muse-v0.1.5-macos-universal.dmg'),
-              (pick('/tmp/rel/browser-download-*android.apk', 45669960), 'android', 'Yunlan-Muse-v0.1.5-android.apk'),
-              (pick('/tmp/rel/browser-download-*ios.ipa', 21325197), 'ios', 'Yunlan-Muse-v0.1.5.ipa'),
+            (pick('/tmp/rel/Muse_*setup.exe', 26039830), 'windows', 'Yunlan-Muse-v0.1.5-windows-setup.exe'),
+            (pick('/tmp/rel/account-manager-*.dmg', 78041354), 'macos', 'Yunlan-Muse-v0.1.5-macos-universal.dmg'),
+            (pick('/tmp/rel/Yunlan-Muse-v0.1.5-android.apk', 45674056), 'android', 'Yunlan-Muse-v0.1.5-android.apk'),
+            (pick('/tmp/rel/Yunlan-Muse-v0.1.5-ios.ipa', 21328321), 'ios', 'Yunlan-Muse-v0.1.5.ipa'),
           ]
           platforms = {}
           for src, key, name in pairs:
@@ -39,7 +39,7 @@ jobs:
               sha = hashlib.sha256(data).hexdigest()
               print(name, len(data), sha)
               platforms[key] = {'version': '0.1.5', 'url': 'https://download.lehe.loc.cc/' + dst, 'size': len(data), 'sha256': sha}
-          latest = {'version': '0.1.5', 'notes': 'GitHub authorization, speed test, TUN, cloud browser, command center, cloud phone, full-platform gateway.', 'platforms': platforms}
+          latest = {'version': '0.1.5', 'notes': '2026-12-29 hotfix: multi-account switching cross-account guard, group progress bar fix, steadier sync (cookie cleanup/dedupe, group attachment merge). GitHub authorization, speed test, TUN, cloud browser, command center, cloud phone, full-platform accounts and mirror downloads.', 'platforms': platforms}
           payload = json.dumps(latest, ensure_ascii=False, indent=2)
           open('yunlan-muse/latest.json', 'w').write(payload)
           open('latest.json', 'w').write(payload)
