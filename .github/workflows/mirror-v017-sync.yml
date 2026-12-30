@@ -1,0 +1,68 @@
+name: mirror-v017-sync
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/mirror-v017-sync.yml"
+permissions:
+  contents: write
+concurrency:
+  group: mirror-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Sync v0.1.7 android/ios packages and latest.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/v017 yunlan-muse/v0.1.7
+          gh release download v0.1.7-all --repo "$GITHUB_REPOSITORY" --dir /tmp/v017 --clobber
+          ls -la /tmp/v017
+          cp /tmp/v017/Yunlan-Muse-v0.1.7-android.apk yunlan-muse/v0.1.7/
+          cp /tmp/v017/Yunlan-Muse-v0.1.7.ipa yunlan-muse/v0.1.7/
+          python3 - <<'PY'
+          import hashlib, json, os
+          expected = {
+              "android": ("yunlan-muse/v0.1.7/Yunlan-Muse-v0.1.7-android.apk", 45674056, "ec7eb3564472bd0f62d1e3c996cb8ebcb8cdd9a2e5ad91622e36e1bb36648db9"),
+              "ios": ("yunlan-muse/v0.1.7/Yunlan-Muse-v0.1.7.ipa", 23432118, "145a68e0b7ca2066874d84284c9bb18ccccdd878727ae96eb0833d1ff6be2ce5"),
+          }
+          with open("latest.json", encoding="utf-8") as f:
+              data = json.load(f)
+          assert data["platforms"]["windows"]["version"] == "0.1.6", data["platforms"]["windows"]
+          assert data["platforms"]["macos"]["version"] == "0.1.6", data["platforms"]["macos"]
+          data["version"] = "0.1.7"
+          data["notes"] = "v0.1.7：新增视频额度查看（四端统一含电脑，官方不显示剩余条数、显示本机统计：近24小时已出几条、撞上限后估算剩约、冷却截止）；群聊自动选号发视频避开冷却号；代理池测速逐个出结果显示进度；健康检测/查IP 不误报地区拦截。Android/iOS 先行，Windows 版 1 月 1 日补齐，macOS 版修复后补齐。"
+          for platform, (path, size, sha) in expected.items():
+              assert os.path.getsize(path) == size, (path, os.path.getsize(path))
+              h = hashlib.sha256()
+              with open(path, "rb") as f:
+                  for chunk in iter(lambda: f.read(1024*1024), b""):
+                      h.update(chunk)
+              assert h.hexdigest() == sha, (path, h.hexdigest())
+              data["platforms"][platform] = {
+                  "version": "0.1.7",
+                  "url": "https://download.lehe.loc.cc/" + path,
+                  "size": size,
+                  "sha256": sha,
+              }
+          text = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+          with open("latest.json", "w", encoding="utf-8") as f:
+              f.write(text)
+          with open("yunlan-muse/latest.json", "w", encoding="utf-8") as f:
+              f.write(text)
+          assert open("latest.json", encoding="utf-8").read() == open("yunlan-muse/latest.json", encoding="utf-8").read()
+          print(text)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add yunlan-muse/v0.1.7 latest.json yunlan-muse/latest.json
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "mirror: sync Yunlan Muse v0.1.7 android/ios + latest.json"
+          git push
