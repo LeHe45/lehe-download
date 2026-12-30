@@ -1,6 +1,6 @@
 {
-  "version": "0.1.6",
-  "notes": "v0.1.6：修复设置页变形与滑动问题，补全中文汉化，新增应用内推送。四端同步发布。",
+  "version": "0.1.7",
+  "notes": "v0.1.7：新增视频额度查看（四端统一含电脑，官方不显示剩余条数、显示本机统计：近24小时已出几条、撞上限后估算剩约、冷却截止）；群聊自动选号发视频避开冷却号；代理池测速逐个出结果显示进度；健康检测/查IP 不误报地区拦截。Android/iOS 先行，Windows 版 1 月 1 日补齐，macOS 版修复后补齐。",
   "platforms": {
     "windows": {
       "version": "0.1.6",
@@ -15,16 +15,16 @@
       "sha256": "9a39ad7b812ca1589f0cca40abf7030bd9b91e066bdf4887c1ba81e5f723a56b"
     },
     "android": {
-      "version": "0.1.6",
-      "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.6/Yunlan-Muse-v0.1.6-android.apk",
+      "version": "0.1.7",
+      "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.7/Yunlan-Muse-v0.1.7-android.apk",
       "size": 45674056,
-      "sha256": "884f34088c6e4b9ac990dda18a7ab416e70ba7cd04f790c1de6d42f560a6bc7a"
+      "sha256": "ec7eb3564472bd0f62d1e3c996cb8ebcb8cdd9a2e5ad91622e36e1bb36648db9"
     },
     "ios": {
-      "version": "0.1.6",
-      "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.6/Yunlan-Muse-v0.1.6.ipa",
-      "size": 21328217,
-      "sha256": "9c05a5b04faa67e0112a692bb8ab7767b66abd3ab9f93304dc8eec076a20b1fb"
+      "version": "0.1.7",
+      "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.7/Yunlan-Muse-v0.1.7.ipa",
+      "size": 23432118,
+      "sha256": "145a68e0b7ca2066874d84284c9bb18ccccdd878727ae96eb0833d1ff6be2ce5"
     }
   }
 }
