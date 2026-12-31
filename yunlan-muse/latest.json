@@ -1,5 +1,5 @@
 {
-  "version": "0.1.7",
+  "version": "0.1.4",
   "notes": "v0.1.7：新增视频额度查看（四端统一含电脑，官方不显示剩余条数、显示本机统计：近24小时已出几条、撞上限后估算剩约、冷却截止）；群聊自动选号发视频避开冷却号；代理池测速逐个出结果显示进度；健康检测/查IP 不误报地区拦截。Android/iOS 先行，Windows 版 1 月 1 日补齐，macOS 版修复后补齐。",
   "platforms": {
     "windows": {
@@ -21,10 +21,26 @@
       "sha256": "ec7eb3564472bd0f62d1e3c996cb8ebcb8cdd9a2e5ad91622e36e1bb36648db9"
     },
     "ios": {
-      "version": "0.1.7",
-      "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.7/Yunlan-Muse-v0.1.7.ipa",
-      "size": 23432118,
-      "sha256": "145a68e0b7ca2066874d84284c9bb18ccccdd878727ae96eb0833d1ff6be2ce5"
+      "version": "0.1.4",
+      "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.4/Yunlan-Muse-v0.1.4.ipa",
+      "sha256": "3286a7d410b514fe35ac79e8c844dcac24ffa19f58f402587c8e426ad1221e6c",
+      "size": 26566097
     }
-  }
+  },
+  "name": "Yunlan Muse",
+  "app": "Yunlan Muse",
+  "mobileVersion": "0.1.4",
+  "tag": "v0.1.4",
+  "ios": {
+    "version": "0.1.4",
+    "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.4/Yunlan-Muse-v0.1.4.ipa",
+    "sha256": "3286a7d410b514fe35ac79e8c844dcac24ffa19f58f402587c8e426ad1221e6c",
+    "size": 26566097
+  },
+  "ipaUrl": "https://download.lehe.loc.cc/yunlan-muse/v0.1.4/Yunlan-Muse-v0.1.4.ipa",
+  "downloadUrl": "https://download.lehe.loc.cc/yunlan-muse/v0.1.4/Yunlan-Muse-v0.1.4.ipa",
+  "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.4/Yunlan-Muse-v0.1.4.ipa",
+  "sha256": "3286a7d410b514fe35ac79e8c844dcac24ffa19f58f402587c8e426ad1221e6c",
+  "size": 26566097,
+  "githubUrl": "https://github.com/LeHe45/multi-agent-account-manager/releases/download/v0.1.4/Yunlan-Muse-v0.1.4.ipa"
 }
