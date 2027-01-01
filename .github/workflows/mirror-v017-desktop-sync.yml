@@ -1,0 +1,83 @@
+name: mirror-v017-desktop-sync
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/mirror-v017-desktop-sync.yml"
+permissions:
+  contents: write
+concurrency:
+  group: mirror-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Sync v0.1.7 windows/macos packages and latest.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/v017 yunlan-muse/v0.1.7
+          gh release download v0.1.7-all --repo "$GITHUB_REPOSITORY" --dir /tmp/v017 --clobber
+          ls -la /tmp/v017
+          cp /tmp/v017/Yunlan-Muse-v0.1.7-windows-setup.exe yunlan-muse/v0.1.7/
+          cp /tmp/v017/Yunlan-Muse-v0.1.7-macos-universal.dmg yunlan-muse/v0.1.7/
+          python3 - <<'PY'
+          import hashlib, json, os
+          expected = {
+              "windows": ("yunlan-muse/v0.1.7/Yunlan-Muse-v0.1.7-windows-setup.exe", 26083456, "cf76b82634e2d948e3ef03918e67886aaa5b765d6ffa20114d79018776bba0af"),
+              "macos": ("yunlan-muse/v0.1.7/Yunlan-Muse-v0.1.7-macos-universal.dmg", 78120079, "c88ce463355a315669dd78e17bf700ecc0e13a0f55f7ca9213e8d754327e978e"),
+          }
+          notes = "v0.1.7：新增视频额度查看（四端统一含电脑，官方不显示剩余条数、显示本机统计：近24小时已出几条、撞上限后估算剩约、冷却截止）；群聊自动选号发视频避开冷却号；代理池测速逐个出结果显示进度；健康检测/查IP 不误报地区拦截。四端已齐。"
+          for platform, (path, size, sha) in expected.items():
+              assert os.path.getsize(path) == size, (path, os.path.getsize(path))
+              h = hashlib.sha256()
+              with open(path, "rb") as f:
+                  for chunk in iter(lambda: f.read(1024*1024), b""):
+                      h.update(chunk)
+              assert h.hexdigest() == sha, (path, h.hexdigest())
+          for manifest in ("latest.json", "yunlan-muse/latest.json"):
+              with open(manifest, encoding="utf-8") as f:
+                  data = json.load(f)
+              assert data["platforms"]["android"]["version"] == "0.1.7", data["platforms"]["android"]
+              data["version"] = "0.1.7"
+              data["notes"] = notes
+              for platform, (path, size, sha) in expected.items():
+                  data["platforms"][platform] = {
+                      "version": "0.1.7",
+                      "url": "https://download.lehe.loc.cc/" + path,
+                      "size": size,
+                      "sha256": sha,
+                  }
+              data["platforms"]["ios"] = {
+                  "version": "0.1.7",
+                  "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.7/Yunlan-Muse-v0.1.7.ipa",
+                  "size": 23432118,
+                  "sha256": "145a68e0b7ca2066874d84284c9bb18ccccdd878727ae96eb0833d1ff6be2ce5",
+              }
+              if "mobileVersion" in data:
+                  data["mobileVersion"] = "0.1.7"
+                  data["tag"] = "v0.1.7"
+                  data["ios"] = dict(data["platforms"]["ios"])
+                  ipa = data["platforms"]["ios"]["url"]
+                  data["ipaUrl"] = ipa
+                  data["downloadUrl"] = ipa
+                  data["url"] = ipa
+                  data["sha256"] = data["platforms"]["ios"]["sha256"]
+                  data["size"] = data["platforms"]["ios"]["size"]
+                  data["githubUrl"] = "https://github.com/LeHe45/lehe-download/releases/download/v0.1.7-all/Yunlan-Muse-v0.1.7.ipa"
+              with open(manifest, "w", encoding="utf-8") as f:
+                  f.write(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+              print(manifest, "ok")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add yunlan-muse/v0.1.7 latest.json yunlan-muse/latest.json
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "mirror: sync Yunlan Muse v0.1.7 windows/macos + latest.json"
+          git push
