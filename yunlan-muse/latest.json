@@ -1,18 +1,18 @@
 {
-  "version": "0.1.4",
-  "notes": "v0.1.7：新增视频额度查看（四端统一含电脑，官方不显示剩余条数、显示本机统计：近24小时已出几条、撞上限后估算剩约、冷却截止）；群聊自动选号发视频避开冷却号；代理池测速逐个出结果显示进度；健康检测/查IP 不误报地区拦截。Android/iOS 先行，Windows 版 1 月 1 日补齐，macOS 版修复后补齐。",
+  "version": "0.1.7",
+  "notes": "v0.1.7：新增视频额度查看（四端统一含电脑，官方不显示剩余条数、显示本机统计：近24小时已出几条、撞上限后估算剩约、冷却截止）；群聊自动选号发视频避开冷却号；代理池测速逐个出结果显示进度；健康检测/查IP 不误报地区拦截。四端已齐。",
   "platforms": {
     "windows": {
-      "version": "0.1.6",
-      "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.6/Yunlan-Muse-v0.1.6-windows-setup.exe",
-      "size": 26033370,
-      "sha256": "f01bc0885e43151cfde43e35d4e7c72e702fe2420bf6037372bd71c5e955e401"
+      "version": "0.1.7",
+      "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.7/Yunlan-Muse-v0.1.7-windows-setup.exe",
+      "size": 26083456,
+      "sha256": "cf76b82634e2d948e3ef03918e67886aaa5b765d6ffa20114d79018776bba0af"
     },
     "macos": {
-      "version": "0.1.6",
-      "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.6/Yunlan-Muse-v0.1.6-macos-universal.dmg",
-      "size": 78048376,
-      "sha256": "9a39ad7b812ca1589f0cca40abf7030bd9b91e066bdf4887c1ba81e5f723a56b"
+      "version": "0.1.7",
+      "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.7/Yunlan-Muse-v0.1.7-macos-universal.dmg",
+      "size": 78120079,
+      "sha256": "c88ce463355a315669dd78e17bf700ecc0e13a0f55f7ca9213e8d754327e978e"
     },
     "android": {
       "version": "0.1.7",
@@ -21,26 +21,26 @@
       "sha256": "ec7eb3564472bd0f62d1e3c996cb8ebcb8cdd9a2e5ad91622e36e1bb36648db9"
     },
     "ios": {
-      "version": "0.1.4",
-      "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.4/Yunlan-Muse-v0.1.4.ipa",
-      "sha256": "3286a7d410b514fe35ac79e8c844dcac24ffa19f58f402587c8e426ad1221e6c",
-      "size": 26566097
+      "version": "0.1.7",
+      "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.7/Yunlan-Muse-v0.1.7.ipa",
+      "size": 23432118,
+      "sha256": "145a68e0b7ca2066874d84284c9bb18ccccdd878727ae96eb0833d1ff6be2ce5"
     }
   },
   "name": "Yunlan Muse",
   "app": "Yunlan Muse",
-  "mobileVersion": "0.1.4",
-  "tag": "v0.1.4",
+  "mobileVersion": "0.1.7",
+  "tag": "v0.1.7",
   "ios": {
-    "version": "0.1.4",
-    "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.4/Yunlan-Muse-v0.1.4.ipa",
-    "sha256": "3286a7d410b514fe35ac79e8c844dcac24ffa19f58f402587c8e426ad1221e6c",
-    "size": 26566097
+    "version": "0.1.7",
+    "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.7/Yunlan-Muse-v0.1.7.ipa",
+    "size": 23432118,
+    "sha256": "145a68e0b7ca2066874d84284c9bb18ccccdd878727ae96eb0833d1ff6be2ce5"
   },
-  "ipaUrl": "https://download.lehe.loc.cc/yunlan-muse/v0.1.4/Yunlan-Muse-v0.1.4.ipa",
-  "downloadUrl": "https://download.lehe.loc.cc/yunlan-muse/v0.1.4/Yunlan-Muse-v0.1.4.ipa",
-  "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.4/Yunlan-Muse-v0.1.4.ipa",
-  "sha256": "3286a7d410b514fe35ac79e8c844dcac24ffa19f58f402587c8e426ad1221e6c",
-  "size": 26566097,
-  "githubUrl": "https://github.com/LeHe45/multi-agent-account-manager/releases/download/v0.1.4/Yunlan-Muse-v0.1.4.ipa"
+  "ipaUrl": "https://download.lehe.loc.cc/yunlan-muse/v0.1.7/Yunlan-Muse-v0.1.7.ipa",
+  "downloadUrl": "https://download.lehe.loc.cc/yunlan-muse/v0.1.7/Yunlan-Muse-v0.1.7.ipa",
+  "url": "https://download.lehe.loc.cc/yunlan-muse/v0.1.7/Yunlan-Muse-v0.1.7.ipa",
+  "sha256": "145a68e0b7ca2066874d84284c9bb18ccccdd878727ae96eb0833d1ff6be2ce5",
+  "size": 23432118,
+  "githubUrl": "https://github.com/LeHe45/lehe-download/releases/download/v0.1.7-all/Yunlan-Muse-v0.1.7.ipa"
 }
